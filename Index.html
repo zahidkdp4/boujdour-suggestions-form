@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>استمارة الاقتراحات</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+
+    :root {
+
+  /* Primitive Color Tokens */
+
+  --color-white: rgba(255, 255, 255, 1);
+
+  --color-black: rgba(0, 0, 0, 1);
+
+  --color-cream-50: rgba(252, 252, 249, 1);
+
+  --color-cream-100: rgba(255, 255, 253, 1);
+
+  --color-gray-200: rgba(245, 245, 245, 1);
+
+  --color-gray-300: rgba(167, 169, 169, 1);
+
+  --color-gray-400: rgba(119, 124, 124, 1);
+
+  --color-slate-500: rgba(98, 108, 113, 1);
+
+  --color-brown-600: rgba(94, 82, 64, 1);
+
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+
+  --color-slate-900: rgba(19, 52, 59, 1);
+
+  --color-teal-300: rgba(50, 184, 198, 1);
+
+  --color-teal-400: rgba(45, 166, 178, 1);
+
+  --color-teal-500: rgba(33, 128, 141, 1);
+
+  --color-teal-600: rgba(29, 116, 128, 1);
+
+  --color-teal-700: rgba(26, 104, 115, 1);
+
+  --color-teal-800: rgba(41, 150, 161, 1);
+
+  --color-red-400: rgba(255, 84, 89, 1);
+
+  --color-red-500: rgba(192, 21, 47, 1);
+
+  --color-orange-400: rgba(230, 129, 97, 1);
+
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+
+
+  /* RGB versions for opacity control */
+
+  --color-brown-600-rgb: 94, 82, 64;
+
+  --color-teal-500-rgb: 33, 128, 141;
+
+  --color-slate-900-rgb: 19, 52, 59;
+
+  --color-slate-500-rgb: 98, 108, 113;
+
+  --color-red-500-rgb: 192, 21, 47;
+
+  --color-red-400-rgb: 255, 84, 89;
+
+  --color-orange-500-rgb: 168, 75, 47;
+
+  --color-orange-400-rgb: 230, 129, 97;
+
+
+
+  /* Background color tokens (Light Mode) */
+
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+
+  --color-bg-5: rgba(147, 51, 234, 0.08);
+
+  --color-bg-6: rgba(249, 115, 22, 0.08);
+
+  --color-bg-7: rgba(236, 72, 153, 0.08);
+
+  --color-bg-8: rgba(6, 182, 212, 0.08);
+
+
+
+  /* === START: USER COLOR CHANGES === */
+
+  --color-primary-rgb: 28, 134, 240; /* RGB for #1c86f0 */
+
+
+
+  /* Semantic Color Tokens (Light Mode) */
+
+  --color-background: #f2f9fe;      /* User --background */
+
+  --color-surface: var(--color-cream-100);
+
+  --color-text: #021626;            /* User --text */
+
+  --color-text-secondary: var(--color-slate-500);
+
+  --color-primary: #1c86f0;         /* User --primary */
+
+  --color-primary-hover: #1a78d8;   /* Darker version */
+
+  --color-primary-active: #1769c0;  /* Darker version */
+
+  --color-secondary: #f6cd70;       /* User --secondary */
+
+  --color-secondary-hover: #f5c558; /* Darker version */
+
+  --color-secondary-active: #f4be40;/* Darker version */
+
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+
+  --color-btn-primary-text: var(--color-cream-50);
+
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+
+  --color-error: var(--color-red-500);
+
+  --color-success: #74f341;         /* User --accent */
+
+  --color-warning: var(--color-orange-500);
+
+  --color-info: var(--color-slate-500);
+
+  --color-focus-ring: rgba(var(--color-primary-rgb), 0.4); /* Use new primary RGB */
+
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  /* === END: USER COLOR CHANGES === */
+
+
+
+
+
+  /* Common style patterns */
+
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+
+  --focus-outline: 2px solid var(--color-primary);
+
+  --status-bg-opacity: 0.15;
+
+  --status-border-opacity: 0.25;
+
+  --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+  --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+
+
+  /* RGB versions for opacity control */
+
+  --color-success-rgb: 116, 243, 65; /* RGB for #74f341 */
+
+  --color-error-rgb: 192, 21, 47;
+
+  --color-warning-rgb: 168, 75, 47;
+
+  --color-info-rgb: 98, 108, 113;
+
+
+
+  /* Typography */
+
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+
+    Monaco, Consolas, monospace;
+
+  --font-size-xs: 11px;
+
+  --font-size-sm: 12px;
+
+  --font-size-base: 14px;
+
+  --font-size-md: 14px;
+
+  --font-size-lg: 16px;
+
+  --font-size-xl: 18px;
+
+  --font-size-2xl: 20px;
+
+  --font-size-3xl: 24px;
+
+  --font-size-4xl: 30px;
+
+  --font-weight-normal: 400;
+
+  --font-weight-medium: 500;
+
+  --font-weight-semibold: 550;
+
+  --font-weight-bold: 600;
+
+  --line-height-tight: 1.2;
+
+  --line-height-normal: 1.5;
+
+  --letter-spacing-tight: -0.01em;
+
+
+
+  /* Spacing */
+
+  --space-0: 0;
+
+  --space-1: 1px;
+
+  --space-2: 2px;
+
+  --space-4: 4px;
+
+  --space-6: 6px;
+
+  --space-8: 8px;
+
+  --space-10: 10px;
+
+  --space-12: 12px;
+
+  --space-16: 16px;
+
+  --space-20: 20px;
+
+  --space-24: 24px;
+
+  --space-32: 32px;
+
+
+
+  /* Border Radius */
+
+  --radius-sm: 6px;
+
+  --radius-base: 8px;
+
+  --radius-md: 10px;
+
+  --radius-lg: 12px;
+
+  --radius-full: 9999px;
+
+
+
+  /* Shadows */
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+
+    0 2px 4px -1px rgba(0, 0, 0, 0.02);
+
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+
+    0 4px 6px -2px rgba(0, 0, 0, 0.02);
+
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+
+
+  /* Animation */
+
+  --duration-fast: 150ms;
+
+  --duration-normal: 250ms;
+
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+
+
+  /* Layout */
+
+  --container-sm: 640px;
+
+  --container-md: 768px;
+
+  --container-lg: 1024px;
+
+  --container-xl: 1280px;
+
+}
+
+
+
+
+
+
+
+@font-face {
+
+  font-family: 'FKGroteskNeue';
+
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2')
+
+    format('woff2');
+
+}
+
+
+
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+}
+
+
+
+body {
+
+  font-family: var(--font-family-base);
+
+  background-color: var(--color-background);
+
+  color: var(--color-text);
+
+  line-height: var(--line-height-normal);
+
+  padding: var(--space-20);
+
+}
+
+
+
+.container {
+
+  max-width: 800px;
+
+  margin: 0 auto;
+
+}
+
+
+
+.header {
+
+  text-align: center;
+
+  margin-bottom: var(--space-32);
+
+  padding: var(--space-24);
+
+  background-color: var(--color-surface);
+
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-sm);
+
+  border: 1px solid var(--color-card-border);
+
+}
+
+
+
+.header h1 {
+
+  color: var(--color-text);
+
+  font-size: var(--font-size-3xl);
+
+  font-weight: var(--font-weight-bold);
+
+  margin-bottom: var(--space-8);
+
+}
+
+
+
+.header .header-logo {
+
+  width: 100%;
+
+  max-width: none;
+
+  height: 220px; /* adjust height as needed */
+
+  object-fit: cover;
+
+  display: block;
+
+  margin: 0 0 var(--space-12);
+
+  border-radius: calc(var(--radius-md));
+
+}
+
+
+
+.header p {
+
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-base);
+
+}
+
+
+
+.form-card {
+
+  background-color: var(--color-surface);
+
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-md);
+
+  padding: var(--space-32);
+
+  border: 1px solid var(--color-card-border);
+
+}
+
+
+
+.form-section {
+
+  margin-bottom: var(--space-24);
+
+  padding: var(--space-20);
+
+  background: linear-gradient(180deg, rgba(var(--color-primary-rgb), 0.03), transparent);
+
+  border-radius: var(--radius-md);
+
+  box-shadow: var(--shadow-sm);
+
+  border: 1px solid var(--color-card-border-inner);
+
+  transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+
+}
+
+
+
+.form-section:hover {
+
+  transform: translateY(-4px);
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+
+}
+
+
+
+
+
+.section-title {
+
+  font-size: var(--font-size-xl);
+
+  font-weight: var(--font-weight-semibold);
+
+  color: var(--color-text);
+
+  margin-bottom: var(--space-20);
+
+  display: flex;
+
+  align-items: center;
+
+  gap: var(--space-8);
+
+  position: relative;
+
+}
+
+
+
+.section-title i {
+
+  color: var(--color-primary);
+
+  font-size: var(--font-size-lg);
+
+}
+
+
+
+/* numbered badges removed per user request */
+
+
+
+.form-group {
+
+  margin-bottom: var(--space-20);
+
+}
+
+
+
+.form-label {
+
+  display: block;
+
+  font-size: var(--font-size-base);
+
+  font-weight: var(--font-weight-medium);
+
+  color: var(--color-text);
+
+  margin-bottom: var(--space-8);
+
+}
+
+
+
+.required {
+
+  color: var(--color-error);
+
+  margin-right: var(--space-4);
+
+}
+
+
+
+.form-control {
+
+  width: 100%;
+
+  padding: var(--space-16);
+
+  font-size: var(--font-size-lg);
+
+  font-family: var(--font-family-base);
+
+  color: var(--color-text);
+
+  background-color: #fff; /* brighter input surface */
+
+  border: 1px solid rgba(var(--color-slate-500-rgb), 0.12);
+
+  border-radius: calc(var(--radius-md));
+
+  transition: border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+
+  box-shadow: 0 1px 0 rgba(0,0,0,0.02);
+
+}
+
+
+
+.form-control:focus {
+
+  outline: none;
+
+  border-color: var(--color-primary);
+
+  box-shadow: var(--focus-ring);
+
+}
+
+
+
+.form-control.error {
+
+  border-color: var(--color-error);
+
+}
+
+
+
+select.form-control {
+
+  -webkit-appearance: none;
+
+  -moz-appearance: none;
+
+  appearance: none;
+
+  background-image: var(--select-caret-light);
+
+  background-repeat: no-repeat;
+
+  background-position: left var(--space-12) center;
+
+  background-size: 16px;
+
+  padding-left: var(--space-32);
+
+  cursor: pointer;
+
+}
+
+
+
+
+
+
+
+textarea.form-control {
+
+  min-height: 100px;
+
+  resize: vertical;
+
+}
+
+
+
+.file-input-wrapper {
+
+  position: relative;
+
+  display: inline-block;
+
+  width: 100%;
+
+}
+
+
+
+.file-input-wrapper input[type="file"] {
+
+  position: absolute;
+
+  opacity: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  cursor: pointer;
+
+}
+
+
+
+.file-input-label {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: var(--space-8);
+
+  padding: var(--space-12);
+
+  border: 2px dashed var(--color-border);
+
+  border-radius: var(--radius-base);
+
+  background-color: var(--color-secondary);
+
+  color: var(--color-text-secondary);
+
+  cursor: pointer;
+
+  transition: all var(--duration-fast) var(--ease-standard);
+
+}
+
+
+
+.file-input-label:hover {
+
+  border-color: var(--color-primary);
+
+  background-color: var(--color-secondary-hover);
+
+}
+
+
+
+.file-name {
+
+  margin-top: var(--space-8);
+
+  font-size: var(--font-size-sm);
+
+  color: var(--color-text-secondary);
+
+}
+
+
+
+.error-message {
+
+  color: var(--color-error);
+
+  font-size: var(--font-size-sm);
+
+  margin-top: var(--space-6);
+
+  display: none;
+
+}
+
+
+
+.error-message.show {
+
+  display: block;
+
+}
+
+
+
+.form-actions {
+
+  display: flex;
+
+  gap: var(--space-16);
+
+  margin-top: var(--space-32);
+
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+}
+
+
+
+.btn {
+
+  padding: var(--space-12) var(--space-32);
+
+  font-size: var(--font-size-base);
+
+  font-weight: var(--font-weight-medium);
+
+  border-radius: var(--radius-base);
+
+  border: none;
+
+  cursor: pointer;
+
+  transition: all var(--duration-normal) var(--ease-standard);
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: var(--space-8);
+
+  font-family: var(--font-family-base);
+
+}
+
+
+
+.btn-primary {
+
+  background-color: var(--color-primary);
+
+  color: var(--color-btn-primary-text);
+
+}
+
+
+
+.btn-primary:hover {
+
+  background-color: var(--color-primary-hover);
+
+}
+
+
+
+.btn-primary:active {
+
+  background-color: var(--color-primary-active);
+
+}
+
+
+
+.btn-secondary {
+
+  background-color: var(--color-secondary);
+
+  color: var(--color-text); /* Use main text color on secondary button */
+
+}
+
+
+
+.btn-secondary:hover {
+
+  background-color: var(--color-secondary-hover);
+
+}
+
+
+
+.btn:disabled {
+
+  opacity: 0.5;
+
+  cursor: not-allowed;
+
+}
+
+
+
+.modal {
+
+  display: none;
+
+  position: fixed;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  background-color: rgba(0, 0, 0, 0.5);
+
+  z-index: 1000;
+
+  justify-content: center;
+
+  align-items: center;
+
+}
+
+
+
+.modal.show {
+
+  display: flex;
+
+}
+
+
+
+.modal-content {
+
+  background-color: var(--color-surface);
+
+  padding: var(--space-32);
+
+  border-radius: var(--radius-lg);
+
+  max-width: 500px;
+
+  width: 90%;
+
+  text-align: center;
+
+  box-shadow: var(--shadow-lg);
+
+  border: 1px solid var(--color-card-border);
+
+}
+
+
+
+.modal-icon {
+
+  font-size: 48px;
+
+  margin-bottom: var(--space-16);
+
+}
+
+
+
+.modal-icon.success {
+
+  color: var(--color-success);
+
+}
+
+
+
+.modal-icon.error {
+
+  color: var(--color-error);
+
+}
+
+
+
+.modal-title {
+
+  font-size: var(--font-size-2xl);
+
+  font-weight: var(--font-weight-bold);
+
+  margin-bottom: var(--space-12);
+
+  color: var(--color-text);
+
+}
+
+
+
+.modal-message {
+
+  font-size: var(--font-size-base);
+
+  color: var(--color-text-secondary);
+
+  margin-bottom: var(--space-24);
+
+  line-height: 1.6;
+
+}
+
+
+
+.hint-text {
+
+  font-size: var(--font-size-sm);
+
+  color: var(--color-text-secondary);
+
+  margin-top: var(--space-6);
+
+  font-style: italic;
+
+}
+
+
+
+@media (max-width: 768px) {
+
+  body {
+
+    padding: var(--space-12);
+
+  }
+
+
+
+  .form-card {
+
+    padding: var(--space-20);
+
+  }
+
+
+
+  .header {
+
+    padding: var(--space-16);
+
+  }
+
+
+
+  .header h1 {
+
+    font-size: var(--font-size-2xl);
+
+  }
+
+
+
+  .form-actions {
+
+    flex-direction: column;
+
+  }
+
+
+
+  .btn {
+
+    width: 100%;
+
+    justify-content: center;
+
+  }
+
+}
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="header">
+
+       <img src="https://i.imgur.com/k6cpEMp.jpg" alt="شعار" class="header-logo">
+        <h1><i class="fas fa-clipboard-list"></i>الاستمارة الخاصة بتلقي الاقتراحات  
+
+استمارة الاقتراحات   </h1>
+
+        <p>من أجل مساهمتكم في إعداد برنامج التنمية الترابية المندمجة بإقليم بوجدور، المرجو ملء هذه الاستمارة بعناية
+
+
+
+</p>
+
+      </div>
+
+
+
+    <div class="form-card">
+
+      <form id="suggestionForm">
+
+        <div class="form-section">
+
+          <h2 class="section-title">
+
+            <i class="fas fa-user"></i>
+
+            معلومات الجهة المقترحة
+
+          </h2>
+
+
+
+          <div class="form-group">
+
+            <label class="form-label">
+
+              <span class="required">*</span>
+
+              الجهة المقترحة
+
+            </label>
+
+            <select class="form-control" id="entity" name="entity" required>
+
+              <option value="">اختر الجهة المقترحة</option>
+
+              <option value="المجتمع المدني">المجتمع المدني</option>
+
+              <option value="مصلحة خارجية">مصلحة خارجية</option>
+
+              <option value="أستاذ">أستاذ</option>
+
+              <option value="موظف">موظف</option>
+
+              <option value="طالب">طالب</option>
+
+              <option value="آخر">آخر</option>
+
+            </select>
+
+            <div class="error-message" id="entityError">يرجى اختيار الجهة المقترحة</div>
+
+          </div>
+
+
+
+          <div class="form-group">
+
+            <label class="form-label">
+
+              <span class="required">*</span>
+
+              الاسم الكامل أو اسم الجهة المقترحة
+
+            </label>
+
+            <input type="text" class="form-control" id="fullName" name="fullName" placeholder="أدخل الاسم الكامل أو اسم الجهة" required>
+
+            <div class="error-message" id="fullNameError">يرجى إدخال الاسم الكامل</div>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="form-section">
+
+          <h2 class="section-title">
+
+            <i class="fas fa-lightbulb"></i>
+
+            المحور والاقتراحات
+
+          </h2>
+
+
+
+          <div class="form-group">
+
+            <label class="form-label">
+
+              <span class="required">*</span>
+
+              المحاور المقترحة
+
+            </label>
+
+            <select class="form-control" id="axis" name="axis" required>
+
+              <option value="">اختر المحور المناسب</option>
+
+              <option value="إنعاش التشغيل">إنعاش التشغيل</option>
+
+              <option value="التربية والتعليم">التربية والتعليم</option>
+
+              <option value="الرعاية الصحية">الرعاية الصحية</option>
+
+              <option value="التأهيل الترابي المندمج">التأهيل الترابي المندمج</option>
+
+              <option value="تدبير الموارد المائية">تدبير الموارد المائية</option>
+
+            </select>
+
+            <div class="error-message" id="axisError">يرجى اختيار المحور المقترح</div>
+
+          </div>
+
+
+
+          <div class="form-group">
+
+            <label class="form-label">
+
+              <span class="required">*</span>
+
+              الاقتراح الأول
+
+            </label>
+
+            <textarea class="form-control" id="suggestion1" name="suggestion1" placeholder="وصف الاقتراح الأول (يجب أن يكون متوافقاً مع المحور المختار)" required></textarea>
+
+            <div class="hint-text">هذا الاقتراح يجب أن يكون متوافقاً مع المحور الذي اخترته في المحاور المقترحة</div>
+
+            <div class="error-message" id="suggestion1Error">يرجى إدخال الاقتراح الأول</div>
+
+          </div>
+
+
+
+          <div class="form-group">
+
+            <label class="form-label">
+
+              الاقتراح الثاني (اختياري)
+
+            </label>
+
+            <textarea class="form-control" id="suggestion2" name="suggestion2" placeholder="وصف الاقتراح الثاني (اختياري)"></textarea>
+
+            <div class="hint-text">هذا الاقتراح يجب أن يكون متوافقاً مع المحور الذي اخترته في المحاور المقترحة</div>
+
+          </div>
+
+
+
+          <div class="form-group">
+
+            <label class="form-label">
+
+              الاقتراح الثالث (اختياري)
+
+            </label>
+
+            <textarea class="form-control" id="suggestion3" name="suggestion3" placeholder="وصف الاقتراح الثالث (اختياري)"></textarea>
+
+            <div class="hint-text">هذا الاقتراح يجب أن يكون متوافقاً مع المحور الذي اخترته في المحاور المقترحة</div>
+
+          </div>
+
+
+
+          <div class="form-group">
+
+            <label class="form-label">
+
+              وثائق ومستندات داعمة (اختياري)
+
+            </label>
+
+            <div class="file-input-wrapper">
+
+              <input type="file" id="supportingDocs" name="supportingDocs" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+
+              <div class="file-input-label">
+
+                <i class="fas fa-cloud-upload-alt"></i>
+
+                <span>اضغط لرفع الملف</span>
+
+              </div>
+
+            </div>
+
+            <div class="file-name" id="fileName"></div>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="form-section">
+
+          <h2 class="section-title">
+
+            <i class="fas fa-bullseye"></i>
+
+            الأهداف والنتائج
+
+          </h2>
+
+
+
+          <div class="form-group">
+
+            <label class="form-label">
+
+              الأهداف والنتائج المنتظرة من المقترحات
+
+            </label>
+
+            <textarea class="form-control" id="objectives" name="objectives" placeholder="اذكر الأهداف والنتائج المتوقعة"></textarea>
+
+            <div class="error-message" id="objectivesError">يرجى إدخال الأهداف والنتائج المنتظرة</div>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="form-section">
+
+          <h2 class="section-title">
+
+            <i class="fas fa-address-book"></i>
+
+            معلومات الاتصال
+
+          </h2>
+
+
+
+          <div class="form-group">
+
+            <label class="form-label">
+
+              البريد الإلكتروني
+
+            </label>
+
+            <input type="email" class="form-control" id="email" name="email" placeholder="example@domain.com">
+
+            <div class="error-message" id="emailError">يرجى إدخال بريد إلكتروني صحيح</div>
+
+          </div>
+
+
+
+          <div class="form-group">
+
+            <label class="form-label">
+
+              الهاتف
+
+            </label>
+
+            <input type="tel" class="form-control" id="phone" name="phone" placeholder="0600000000">
+
+            <div class="error-message" id="phoneError">يرجى إدخال رقم هاتف صحيح</div>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="form-actions">
+
+          <button type="submit" class="btn btn-primary">
+
+            <i class="fas fa-paper-plane"></i>
+
+            إرسال الاقتراحات
+
+          </button>
+
+          <button type="reset" class="btn btn-secondary">
+
+            <i class="fas fa-redo"></i>
+
+            إعادة تعيين النموذج
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="modal" id="modal">
+
+    <div class="modal-content">
+
+      <div class="modal-icon" id="modalIcon"></div>
+
+      <h3 class="modal-title" id="modalTitle"></h3>
+
+      <p class="modal-message" id="modalMessage"></p>
+
+      <button class="btn btn-primary" onclick="closeModal()">
+
+        <i class="fas fa-check"></i>
+
+        حسناً
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+
+<script>
+    // معالج رفع الملف
+    document.getElementById('supportingDocs').addEventListener('change', function(e) {
+      const fileName = e.target.files[0] ? e.target.files[0].name : '';
+      document.getElementById('fileName').textContent = fileName ? 'الملف المحدد: ' + fileName : '';
+    });
+
+    // دالة التحقق من صحة البريد الإلكتروني
+    function validateEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+
+    // دالة التحقق من صحة رقم الهاتف
+    function validatePhone(phone) {
+      const re = /^[0-9+\s()-]{10,}$/;
+      return re.test(phone);
+    }
+
+    // دالة إظهار رسالة الخطأ
+    function showError(fieldId, show) {
+      const errorElement = document.getElementById(fieldId + 'Error');
+      const inputElement = document.getElementById(fieldId);
+      
+      if (show) {
+        errorElement.classList.add('show');
+        inputElement.classList.add('error');
+      } else {
+        errorElement.classList.remove('show');
+        inputElement.classList.remove('error');
+      }
+    }
+
+    // دالة عرض Modal
+    function showModal(type, title, message) {
+      const modal = document.getElementById('modal');
+      const modalIcon = document.getElementById('modalIcon');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalMessage = document.getElementById('modalMessage');
+
+      if (type === 'success') {
+        modalIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+        modalIcon.className = 'modal-icon success';
+      } else {
+        modalIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
+        modalIcon.className = 'modal-icon error';
+      }
+
+      modalTitle.textContent = title;
+      modalMessage.textContent = message;
+      modal.classList.add('show');
+    }
+
+    // دالة إغلاق Modal
+    function closeModal() {
+      document.getElementById('modal').classList.remove('show');
+    }
+
+    // --- (!!!) معالج إرسال النموذج (الكود الجديد والمعدل) ---
+    document.getElementById('suggestionForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // إزالة رسائل الخطأ
+      document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
+      document.querySelectorAll('.form-control').forEach(el => el.classList.remove('error'));
+
+      // --- 1. التحقق من صحة الحقول النصية ---
+      let isValid = true;
+      const entity = document.getElementById('entity').value;
+      if (!entity) { showError('entity', true); isValid = false; }
+
+      const fullName = document.getElementById('fullName').value.trim();
+      if (!fullName) { showError('fullName', true); isValid = false; }
+
+      const axis = document.getElementById('axis').value;
+      if (!axis) { showError('axis', true); isValid = false; }
+
+      const suggestion1 = document.getElementById('suggestion1').value.trim();
+      if (!suggestion1) { showError('suggestion1', true); isValid = false; }
+
+      const email = document.getElementById('email').value.trim();
+      if (email && !validateEmail(email)) { showError('email', true); isValid = false; }
+
+      const phone = document.getElementById('phone').value.trim();
+      if (phone && !validatePhone(phone)) { showError('phone', true); isValid = false; }
+
+      if (!isValid) {
+        showModal('error', 'خطأ في البيانات', 'يرجى التأكد من ملء جميع الحقول المطلوبة بشكل صحيح.');
+        return;
+      }
+      
+      // تعطيل زر الإرسال
+      const submitButton = document.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الإرسال والرفع...';
+
+      // --- 2. جمع بيانات النموذج النصية ---
+      const formObject = {
+        entity: entity,
+        fullName: fullName,
+        axis: axis,
+        suggestion1: suggestion1,
+        suggestion2: document.getElementById('suggestion2').value.trim(),
+        suggestion3: document.getElementById('suggestion3').value.trim(),
+        objectives: document.getElementById('objectives').value.trim(), 
+        email: email, 
+        phone: phone, 
+        timestamp: new Date().toISOString()
+      };
+
+      // --- 3. قراءة الملف (إن وجد) ---
+      const fileInput = document.getElementById('supportingDocs');
+      const file = fileInput.files[0];
+
+      if (file) {
+        // إذا كان هناك ملف، اقرأه كـ Base64
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = function() {
+          const fileObject = {
+            name: file.name,
+            mimeType: file.type,
+            data: reader.result // هذا هو محتوى الملف كـ Base64
+          };
+          // إرسال البيانات والملف إلى الخادم
+          sendDataToServer(formObject, fileObject);
+        };
+        reader.onerror = function(error) {
+          showModal('error', 'خطأ في قراءة الملف', 'لا يمكن قراءة الملف المرفق.');
+          submitButton.disabled = false;
+          submitButton.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال الاقتراحات';
+        };
+      } else {
+        // إذا لم يكن هناك ملف، أرسل البيانات فقط
+        sendDataToServer(formObject, null);
+      }
+    });
+
+    /**
+     * دالة مساعدة لإرسال البيانات إلى الخادم
+     */
+    function sendDataToServer(formObject, fileObject) {
+      google.script.run
+        .withSuccessHandler(function(response) {
+          // نجح الإرسال
+          showModal('success', 'تم الإرسال بنجاح', 'شكراً لك! تم استلام اقتراحاتك ورفع الملف بنجاح.');
+          document.getElementById('suggestionForm').reset();
+          document.getElementById('fileName').textContent = '';
+          
+          // إعادة تفعيل الزر
+          const submitButton = document.querySelector('button[type="submit"]');
+          submitButton.disabled = false;
+          submitButton.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال الاقتراحات';
+        })
+        .withFailureHandler(function(error) {
+          // فشل الإرسال
+          showModal('error', 'خطأ في الإرسال', 'حدث خطأ أثناء إرسال النموذج. يرجى المحاولة مرة أخرى. الخطأ: ' + error.message);
+          
+          // إعادة تفعيل الزر
+          const submitButton = document.querySelector('button[type="submit"]');
+          submitButton.disabled = false;
+          submitButton.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال الاقتراحات';
+        })
+        .saveDataAndUploadFile(formObject, fileObject); // <-- استدعاء الدالة الجديدة
+    }
+
+    // معالج إعادة تعيين النموذج
+    document.getElementById('suggestionForm').addEventListener('reset', function() {
+      document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
+      document.querySelectorAll('.form-control').forEach(el => el.classList.remove('error'));
+      document.getElementById('fileName').textContent = '';
+    });
+
+    // إضافة معالج للنقر خارج Modal لإغلاقه
+    document.getElementById('modal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+  </script>
+
+</body>
+
+</html>
